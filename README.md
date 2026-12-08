@@ -1,23 +1,21 @@
 # empty_facroty
 
-Disables factory production in Nuclear Option 0.34.6 (BepInEx 5).
+A BepInEx 5 plugin for Nuclear Option 0.34.6. It sets production to `None` at every factory on both sides, stopping the production of aircraft, ground vehicles, and warheads. Factory buildings, starting stockpiles, and mission files are unchanged.
 
-Плагин для Nuclear Option 0.34.6 и BepInEx 5. Отключает выпуск самолётов, наземной техники и боеголовок на фабриках обеих сторон (режим `None`). Не удаляет здания и не меняет стартовые запасы или файлы миссий.
+## Installation
 
-## Установка
+1. Download [`empty_facroty.dll`](https://github.com/FinkRLD/empty_facroty/releases/latest/download/empty_facroty.dll).
+2. Copy the DLL to `BepInEx\plugins` in your Nuclear Option installation folder.
+3. Restart the game. To confirm the plugin loaded, look for `Factory production disabled (None).` in `BepInEx\LogOutput.log`.
 
-1. Скачайте [`empty_facroty.dll`](https://github.com/FinkRLD/empty_facroty/releases/latest/download/empty_facroty.dll).
-2. Скопируйте DLL в папку `BepInEx\plugins` в каталоге игры.
-3. Перезапустите игру. При успешной загрузке в `BepInEx\LogOutput.log` появится `Factory production disabled (None).`
+For multiplayer, install the plugin on the host. To uninstall it, remove `empty_facroty.dll` from `BepInEx\plugins` and restart the game.
 
-В сетевой игре нужен плагин на стороне хоста. Для удаления уберите `empty_facroty.dll` из `BepInEx\plugins` и перезапустите игру.
+## Building from source
 
-## Сборка
-
-Укажите путь к установленной игре с BepInEx 5 и запустите сборку из папки репозитория:
+From the repository root, run this command with the path to your Nuclear Option installation. BepInEx 5 must already be installed there.
 
 ```powershell
 dotnet build -c Release '-p:NuclearOptionDirectory=C:\Games\Nuclear Option'
 ```
 
-Проект использует локальные DLL игры и BepInEx. Результат сборки: `bin/Release/netstandard2.1/empty_facroty.dll`.
+The build uses the local game and BepInEx assemblies. The output is `bin/Release/netstandard2.1/empty_facroty.dll`.
