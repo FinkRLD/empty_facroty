@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>empty_facroty</AssemblyName>
+    <RootNamespace>EmptyFactory</RootNamespace>
+    <NuclearOptionDirectory Condition="'$(NuclearOptionDirectory)' == ''">$(MSBuildThisFileDirectory)..</NuclearOptionDirectory>
+    <GameManagedDirectory>$(NuclearOptionDirectory)\NuclearOption_Data\Managed</GameManagedDirectory>
+    <BepInExCoreDirectory>$(NuclearOptionDirectory)\BepInEx\core</BepInExCoreDirectory>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+      <ExternallyResolved>true</ExternallyResolved>
+    </Reference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCoreDirectory)\BepInEx.dll" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCoreDirectory)\0Harmony.dll" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameManagedDirectory)\Assembly-CSharp.dll" />
+    <Reference Include="Mirage" HintPath="$(GameManagedDirectory)\Mirage.dll" />
+    <Reference Include="UnityEngine" HintPath="$(GameManagedDirectory)\UnityEngine.dll" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedDirectory)\UnityEngine.CoreModule.dll" />
+  </ItemGroup>
+</Project>
